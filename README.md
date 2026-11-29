@@ -22,6 +22,9 @@ ______________________________________________________________________
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Commands](#commands)
+- [Changelog](#changelog)
+  - [3.5.0 - 2026-10-04](#350---2026-10-04)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 
 <!-- mdformat-toc end -->
@@ -137,6 +140,27 @@ python manage.py esde_load_sde
 | `tnnt_discordbot_cogs.cogs.routes`      |          | `route`             | Find a route in EVE (with Jumpbridges)                                                                     |
 |                                         |          | `jumpbridges`       | List all known Jumpbridges                                                                                 |
 | `tnnt_discordbot_cogs.cogs.where_is`    |          | `where_is`          | Find where you missplaced your stuff                                                                       |
+
+<!-- changelog:generated:start -->
+
+## Changelog<a name="changelog"></a>
+
+### [3.5.0](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.4.1...v3.5.0) - 2026-10-04<a name="350---2026-10-04"></a>
+
+> [!IMPORTANT]
+>
+> **This version needs Alliance Auth v5.5.0 or newer!**
+>
+> Please make sure to update your Alliance Auth instance **before** you install this
+> version; otherwise, an update to Alliance Auth will be pulled in unsupervised.
+
+#### Changed<a name="changed"></a>
+
+- Switch to `httpx2`
+
+See the [full changelog](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
