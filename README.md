@@ -19,7 +19,8 @@ ______________________________________________________________________
 <!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
 
 - [Important Information](#important-information)
-- [Install](#install)
+- [Requirements](#requirements)
+- [Installation](#installation)
 - [Commands](#commands)
 - [Translation Status](#translation-status)
 
@@ -38,7 +39,26 @@ They are COGs of apps we use, so they fit our needs.
 > no support for any kind of issues you might encounter, and you have to figure it out
 > on your own.
 
-## Install<a name="install"></a>
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                            | Version constraint |
+| ---------------------------------------------------------------------- | ------------------ |
+| Python                                                                 | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
+| [AA-Discordbot](https://pypi.org/project/allianceauth-discordbot/)     | `>=5`              |
+| [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
+
+<!-- requirements:generated:end -->
+
+## Installation<a name="installation"></a>
 
 ```shell
 pip install tnnt-discordbot-cogs==3.5.0
