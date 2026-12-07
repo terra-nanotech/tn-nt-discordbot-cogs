@@ -23,8 +23,9 @@ ______________________________________________________________________
 - [Installation](#installation)
 - [Commands](#commands)
 - [Changelog](#changelog)
-  - [3.5.0 - 2026-10-04](#350---2026-10-04)
+  - [3.6.0 - 2026-12-07](#360---2026-12-07)
     - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 
 <!-- mdformat-toc end -->
@@ -54,7 +55,7 @@ They are COGs of apps we use, so they fit our needs.
 
 | Requirement                                                            | Version constraint |
 | ---------------------------------------------------------------------- | ------------------ |
-| Python                                                                 | `>=3.11,<3.15`     |
+| Python                                                                 | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
 | [AA-Discordbot](https://pypi.org/project/allianceauth-discordbot/)     | `>=5`              |
 | [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
@@ -145,18 +146,15 @@ python manage.py esde_load_sde
 
 ## Changelog<a name="changelog"></a>
 
-### [3.5.0](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.4.1...v3.5.0) - 2026-10-04<a name="350---2026-10-04"></a>
-
-> [!IMPORTANT]
->
-> **This version needs Alliance Auth v5.5.0 or newer!**
->
-> Please make sure to update your Alliance Auth instance **before** you install this
-> version; otherwise, an update to Alliance Auth will be pulled in unsupervised.
+### [3.6.0](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.5.0...v3.6.0) - 2026-12-07<a name="360---2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
-- Switch to `httpx2`
+- Bump `django-eveonline-sde` dependency to >=2.0.0
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/blob/master/CHANGELOG.md).
 

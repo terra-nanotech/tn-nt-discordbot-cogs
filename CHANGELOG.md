@@ -43,9 +43,15 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [3.6.0] - 2026-12-07
+
 ### Changed
 
 - Bump `django-eveonline-sde` dependency to >=2.0.0
+
+### Removed
+
+- Support for Python 3.11
 
 ## [3.5.0] - 2026-10-04
 
@@ -468,6 +474,7 @@ Section Order:
 [3.4.0]: https://github.com/ppfeufer/tn-nt-discordbot-cogs/compare/v3.3.0...v3.4.0 "v3.4.0"
 [3.4.1]: https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.4.0...v3.4.1 "v3.4.1"
 [3.5.0]: https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.4.1...v3.5.0 "v3.5.0"
-[in development]: https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.5.0...HEAD "In Development"
+[3.6.0]: https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.5.0...v3.6.0 "v3.6.0"
+[in development]: https://github.com/terra-nanotech/tn-nt-discordbot-cogs/compare/v3.6.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
