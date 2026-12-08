@@ -11,11 +11,13 @@ from pendulum.datetime import DateTime
 # Django
 from django.core.exceptions import ObjectDoesNotExist
 
+# Django ESI
+from esi.models import Token
+
 # Alliance Auth
 from allianceauth.eveonline.evelinks import dotlan, evewho
 from allianceauth.eveonline.models import EveCharacter
 from allianceauth.services.hooks import get_extension_logger
-from esi.models import Token
 
 # Alliance Auth Discord Bot
 from aadiscordbot.app_settings import get_all_servers

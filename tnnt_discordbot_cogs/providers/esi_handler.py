@@ -10,11 +10,13 @@ from typing import Any
 from aiopenapi3 import ContentTypeError, RequestError
 from httpx2 import Response
 
-# Alliance Auth
-from allianceauth.services.hooks import get_extension_logger
+# Django ESI
 from esi.exceptions import HTTPClientError, HTTPNotModified
 from esi.models import Token
 from esi.openapi_clients import EsiOperation
+
+# Alliance Auth
+from allianceauth.services.hooks import get_extension_logger
 
 # Terra Nanotech Discordbot Cogs
 from tnnt_discordbot_cogs.providers.applogger import AppLogger
@@ -24,7 +26,7 @@ logger = AppLogger(my_logger=get_extension_logger(__name__))
 
 
 if typing.TYPE_CHECKING:
-    # Alliance Auth
+    # Django ESI
     from esi.stubs import (
         CharactersCharacterIdLocationGet,
         CharactersCharacterIdOnlineGet,

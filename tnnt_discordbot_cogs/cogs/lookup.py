@@ -137,6 +137,67 @@ class Lookup(commands.Cog):
         return File(fp=buffer, filename=f"{csv_file_basename}.csv")
 
     @staticmethod
+    def _get_unlinked_lookup_embed(char: EveCharacter) -> Embed:
+        """
+        Generates an embed for a character that is unlinked, showing any known users and their linked characters.
+
+        :param char: The character to generate the embed for.
+        :type char: EveCharacter
+        :return: An embed containing information about the unlinked character and any known users and their linked characters.
+        :rtype: Embed
+        """
+
+        users = char.ownership_records.values("user")
+        users = User.objects.filter(id__in=users)
+        characters = EveCharacter.objects.filter(
+            ownership_records__user__in=users
+        ).distinct()
+
+        embed = Embed(title="Character Lookup")
+        embed.colour = Color.blue()
+        embed.description = (
+            f"**{char}** is unlinked. "
+            "Searching for any characters linked to known users"
+        )
+
+        user_names = [f"{user.username}" for user in users]
+        if len(user_names) == 0:
+            user_names = "No user links found"
+        else:
+            user_names = ", ".join(user_names)
+
+        embed.add_field(name="Old Users", value=user_names, inline=False)
+
+        alt_list = [
+            (
+                f"[{a.character_name}]({evewho.character_url(a.character_id)}) "
+                f"*[[{a.corporation_ticker}]("
+                f"{evewho.corporation_url(a.corporation_id)})]*"
+            )
+            for a in characters
+        ]
+
+        for idx, names in enumerate(
+            [alt_list[i : i + 6] for i in range(0, len(alt_list), 6)]
+        ):
+            if idx < 6:
+                embed.add_field(
+                    name=f"Found Characters {idx + 1}",
+                    value=", ".join(names),
+                    inline=False,
+                )
+            else:
+                embed.add_field(
+                    name=f"Found Characters {idx} "
+                    "**(Discord Limited. There are More)**",
+                    value=", ".join(names),
+                    inline=False,
+                )
+                break
+
+        return embed
+
+    @staticmethod
     def get_lookup_embed(character_name: str) -> Embed:
         """
         Generates an embed with information about a character.
@@ -294,50 +355,7 @@ class Lookup(commands.Cog):
 
                 return embed
             except ObjectDoesNotExist:
-                users = char.ownership_records.values("user")
-                users = User.objects.filter(id__in=users)
-                characters = EveCharacter.objects.filter(
-                    ownership_records__user__in=users
-                ).distinct()
-                embed = Embed(title="Character Lookup")
-                embed.colour = Color.blue()
-
-                embed.description = f"**{char}** is unlinked. Searching for any characters linked to known users"
-                user_names = [f"{user.username}" for user in users]
-
-                if len(user_names) == 0:
-                    user_names = "No user links found"
-                else:
-                    user_names = ", ".join(user_names)
-
-                embed.add_field(name="Old Users", value=user_names, inline=False)
-
-                alt_list = [
-                    (
-                        f"[{a.character_name}]({evewho.character_url(a.character_id)}) "
-                        f"*[[{a.corporation_ticker}]({evewho.corporation_url(a.corporation_id)})]*"
-                    )
-                    for a in characters
-                ]
-
-                for idx, names in enumerate(
-                    [alt_list[i : i + 6] for i in range(0, len(alt_list), 6)]
-                ):
-                    if idx < 6:
-                        embed.add_field(
-                            name=f"Found Characters {idx + 1}",
-                            value=", ".join(names),
-                            inline=False,
-                        )
-                    else:
-                        embed.add_field(
-                            name=f"Found Characters {idx} **(Discord Limited. There are More)**",
-                            value=", ".join(names),
-                            inline=False,
-                        )
-                        break
-
-                return embed
+                return Lookup._get_unlinked_lookup_embed(char)
         except EveCharacter.DoesNotExist:
             embed.colour = Color.red()
 
