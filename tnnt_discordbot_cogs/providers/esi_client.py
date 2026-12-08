@@ -2,7 +2,7 @@
 ESI Client Provider
 """
 
-# Alliance Auth
+# Django ESI
 from esi.openapi_clients import ESIClientProvider
 
 # Terra Nanotech Discordbot Cogs
