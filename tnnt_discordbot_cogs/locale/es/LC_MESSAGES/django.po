@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Terra Nanotech Discordbot Cogs\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/tn-nt-discordbot-cogs/\n"
-"POT-Creation-Date: 2026-10-04 10:58+0200\n"
+"POT-Creation-Date: 2026-12-29 19:04+0100\n"
 "PO-Revision-Date: 2026-07-07 12:58+0000\n"
 "Last-Translator: Peter Pfeufer <info@ppfeufer.de>\n"
-"Language-Team: Spanish <https://weblate.ppfeufer.de/projects/alliance-auth-apps/terra-nanotech-discordbot-cogs/es/>\n"
+"Language-Team: Spanish <https://weblate.ppfeufer.de/projects/alliance-auth-apps/tn-nt-discordbot-cogs/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -55,123 +55,123 @@ msgstr ""
 msgid "Command Permission"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:34
+#: tnnt_discordbot_cogs/models/setting.py:36
 msgid "Applicant Role Name"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:35
+#: tnnt_discordbot_cogs/models/setting.py:37
 msgid "Applicant Role ID"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:36
+#: tnnt_discordbot_cogs/models/setting.py:38
 msgid "Recruiting Channel"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:37
+#: tnnt_discordbot_cogs/models/setting.py:39
 msgid "Recruiter Role ID"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:38
+#: tnnt_discordbot_cogs/models/setting.py:40
 msgid "Leadership Role ID"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:40
+#: tnnt_discordbot_cogs/models/setting.py:42
 msgid "Welcome Channel (Authenticated User)"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:43
+#: tnnt_discordbot_cogs/models/setting.py:45
 msgid "Welcome Channel (Unauthenticated User)"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:45
+#: tnnt_discordbot_cogs/models/setting.py:47
 msgid "Roles Excluded"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:46
+#: tnnt_discordbot_cogs/models/setting.py:48
 msgid "Lookup Channels"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:47
+#: tnnt_discordbot_cogs/models/setting.py:49
 msgid "Locate Channels"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:48
+#: tnnt_discordbot_cogs/models/setting.py:50
 msgid "Admin God Group"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:49
+#: tnnt_discordbot_cogs/models/setting.py:51
 msgid "Admin Gods"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:50
+#: tnnt_discordbot_cogs/models/setting.py:52
 msgid "Honeypot Channels"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:52
+#: tnnt_discordbot_cogs/models/setting.py:54
 msgid "Honeypot Report Channel"
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:60
+#: tnnt_discordbot_cogs/models/setting.py:62
 msgid "The name of the role for applicants in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:67
+#: tnnt_discordbot_cogs/models/setting.py:69
 msgid "The ID of the role for applicants in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:76
+#: tnnt_discordbot_cogs/models/setting.py:78
 msgid "The channel used for recruiting in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:83
+#: tnnt_discordbot_cogs/models/setting.py:85
 msgid "The ID of the role for recruiters in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:90
+#: tnnt_discordbot_cogs/models/setting.py:92
 msgid "The ID of the role for leadership in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:101
+#: tnnt_discordbot_cogs/models/setting.py:103
 msgid "The channel to send welcome messages for authenticated users in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:112
+#: tnnt_discordbot_cogs/models/setting.py:114
 msgid "The channel to send welcome messages for unauthenticated users in the Discord server."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:121
+#: tnnt_discordbot_cogs/models/setting.py:123
 msgid "Comma-separated list of Discord roles that are excluded from the welcome message."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:130
+#: tnnt_discordbot_cogs/models/setting.py:132
 msgid "Channels in which the `/lookup` command can be used."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:138
+#: tnnt_discordbot_cogs/models/setting.py:140
 msgid "Channels in which the `/locate` command can be used."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:148
+#: tnnt_discordbot_cogs/models/setting.py:150
 msgid "The group that has god mode access (Admin Mode) in all services. Please ensure to give this group in all connected services the appropriate privileges."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:160
+#: tnnt_discordbot_cogs/models/setting.py:162
 msgid "These users are eligible to invoke the god commands of the Discordbot to promote/demote themself to/from god."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:171
+#: tnnt_discordbot_cogs/models/setting.py:173
 msgid "Channels that are monitored for the \"honeypot\" feature. Any user that posts in these channels will be banned."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:184
+#: tnnt_discordbot_cogs/models/setting.py:186
 msgid "The channel where reports of users banned by the honeypot feature will be sent."
 msgstr ""
 
-#: tnnt_discordbot_cogs/models/setting.py:194
+#: tnnt_discordbot_cogs/models/setting.py:196
 msgid "Setting"
 msgstr "ajuste"
 
-#: tnnt_discordbot_cogs/models/setting.py:195
-#: tnnt_discordbot_cogs/models/setting.py:205
+#: tnnt_discordbot_cogs/models/setting.py:197
+#: tnnt_discordbot_cogs/models/setting.py:207
 msgid "Settings"
 msgstr "ajustes"
