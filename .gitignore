@@ -14,3 +14,4 @@ node_modules/
 /.make/config-overrides.ini
 /.venv
 /alliance_auth.sqlite3
+/tnnt_discordbot_cogs/locale/en/
