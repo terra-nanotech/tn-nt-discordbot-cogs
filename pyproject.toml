@@ -42,10 +42,15 @@ dependencies = [
     "allianceauth-discordbot>=5",
     "django-eveonline-sde>=2",
 ]
+optional-dependencies.tests-allianceauth-latest = [
+    "allianceauth-corptools",
+    "coverage",
+    "tnnt-templates",
+]
 urls.Changelog = "https://github.com/terra-nanotech/tn-nt-discordbot-cogs/blob/master/CHANGELOG.md"
-# urls.Codecov = "https://codecov.io/gh/terra-nanotech/tn-nt-discordbot-cogs"
+urls.Codecov = "https://codecov.io/gh/terra-nanotech/tn-nt-discordbot-cogs"
 urls.Documentation = "https://github.com/terra-nanotech/tn-nt-discordbot-cogs/blob/master/README.md"
-urls.Homepage = "https://github.com/terra-nanotech/tn-nt-discordbot-cogs"
+urls.GitHub = "https://github.com/terra-nanotech/tn-nt-discordbot-cogs"
 urls.Tracker = "https://github.com/terra-nanotech/tn-nt-discordbot-cogs/issues"
 
 [tool.hatch]

@@ -2,6 +2,8 @@
 "Auth" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=duplicate-code
+
 # Third Party
 from discord import Color, Embed
 from discord.ext import commands
@@ -38,8 +40,8 @@ class Auth(commands.Cog):
         """
         Initialize the Auth cog.
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -54,10 +56,10 @@ class Auth(commands.Cog):
         Returns a link to TN-NT Auth
         Used by many other Bots and is a common command that users will attempt to run.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer()
@@ -102,10 +104,10 @@ def setup(bot):
     """
     Set up the cog
 
-    :param bot:
-    :type bot:
-    :return:
-    :rtype:
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the Auth cog from `aadiscordbot`, so we can load our own.

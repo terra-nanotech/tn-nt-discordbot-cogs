@@ -1,3 +1,9 @@
+"""
+Django Model Population and Maintenance Cog for the Discord Bot.
+"""
+
+# pylint: disable=broad-exception-caught, unused-argument
+
 # Third Party
 from discord import SlashCommandGroup
 from discord.ext import commands
@@ -26,6 +32,13 @@ class Models(commands.Cog):
     """
 
     def __init__(self, bot):
+        """
+        Initializes the Models cog with the bot instance.
+
+        :param bot: The bot instance
+        :type bot: commands.Bot
+        """
+
         self.bot = bot
 
     model_commands = SlashCommandGroup(

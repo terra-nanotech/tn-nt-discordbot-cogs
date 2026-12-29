@@ -2,6 +2,8 @@
 RecruitMe Cog
 """
 
+# pylint: disable=no-member, simplifiable-if-expression, unused-argument, unused-variable, broad-exception-caught
+
 # Standard Library
 from enum import Enum
 from typing import Any
@@ -12,6 +14,7 @@ from discord.ext import commands
 
 # Django
 from django.core.exceptions import ObjectDoesNotExist
+from django.db import DatabaseError
 from django.utils import timezone
 
 # Alliance Auth
@@ -40,13 +43,24 @@ AUDIT_SYSTEM_URL_MD = f"[{AUDIT_SYSTEM_NAME}]({AUDIT_SYSTEM_URL})"
 GROUPS_PAGE_URL = reverse_absolute(viewname="groupmanagement:groups")
 
 # Roles
-APPLICANT_ROLE_NAME = Setting.get_setting(Setting.Field.APPLICANT_ROLE_NAME.value)
-APPLICANT_ROLE_ID = Setting.get_setting(Setting.Field.APPLICANT_ROLE_ID.value)
-RECRUITER_ROLE_ID = Setting.get_setting(Setting.Field.RECRUITER_ROLE_ID.value)
-LEADERSHIP_ROLE_ID = Setting.get_setting(Setting.Field.LEADERSHIP_ROLE_ID.value)
+try:
+    APPLICANT_ROLE_NAME = Setting.get_setting(Setting.Field.APPLICANT_ROLE_NAME.value)
+    APPLICANT_ROLE_ID = Setting.get_setting(Setting.Field.APPLICANT_ROLE_ID.value)
+    RECRUITER_ROLE_ID = Setting.get_setting(Setting.Field.RECRUITER_ROLE_ID.value)
+    LEADERSHIP_ROLE_ID = Setting.get_setting(Setting.Field.LEADERSHIP_ROLE_ID.value)
+except DatabaseError:
+    APPLICANT_ROLE_NAME = "Applicants"
+    APPLICANT_ROLE_ID = 0
+    RECRUITER_ROLE_ID = 0
+    LEADERSHIP_ROLE_ID = 0
 
 # Channels
-RECRUITING_CHANNEL = Setting.get_setting(Setting.Field.RECRUITING_CHANNEL.value).channel
+try:
+    RECRUITING_CHANNEL = Setting.get_setting(
+        Setting.Field.RECRUITING_CHANNEL.value
+    ).channel
+except DatabaseError:
+    RECRUITING_CHANNEL = None
 
 
 class BotResponse(str, Enum):
@@ -143,12 +157,12 @@ def _get_auth_user_and_main_character(
     """
     Get the auth user and main character for a member
 
-    :param discord_user_id:
-    :type discord_user_id:
-    :param guild:
-    :type guild:
-    :return:
-    :rtype:
+    :param discord_user_id: The Discord user ID of the member
+    :type discord_user_id: int
+    :param guild: The Discord guild (server) instance
+    :type guild: Guild
+    :return: A tuple containing the auth user and their main character
+    :rtype: tuple[User, EveCharacter]
     """
 
     auth_user = auth.get_auth_user(user=discord_user_id, guild=guild)
@@ -161,10 +175,10 @@ def _check_compliance(auth_user: User) -> tuple[bool, Any]:
     """
     Check if all characters of the auth user are in the audit system
 
-    :param auth_user:
-    :type auth_user:
-    :return:
-    :rtype:
+    :param auth_user: The auth user to check compliance for
+    :type auth_user: User
+    :return: A tuple containing a boolean indicating compliance and a list of non-compliant characters
+    :rtype: tuple[bool, Any]
     """
 
     character_ownerships = auth_user.character_ownerships.all().select_related(
@@ -214,12 +228,12 @@ class ComplianceView(ui.View):
         """
         Continue button callback
 
-        :param button:
-        :type button:
-        :param interaction:
-        :type interaction:
-        :return:
-        :rtype:
+        :param button: The button that was clicked
+        :type button: ui.Button
+        :param interaction: The interaction object representing the button click
+        :type interaction: discord.Interaction
+        :return: None
+        :rtype: None
         """
 
         self.disable_all_items()
@@ -262,12 +276,12 @@ class ComplianceView(ui.View):
         """
         Close thread button callback
 
-        :param button:
-        :type button:
-        :param interaction:
-        :type interaction:
-        :return:
-        :rtype:
+        :param button: The button that was clicked
+        :type button: ui.Button
+        :param interaction: The interaction object representing the button click
+        :type interaction: discord.Interaction
+        :return: None
+        :rtype: None
         """
 
         self.disable_all_items()
@@ -289,12 +303,12 @@ class ComplianceView(ui.View):
     #     """
     #     Identify me button callback
     #
-    #     :param button:
-    #     :type button:
-    #     :param interaction:
-    #     :type interaction:
-    #     :return:
-    #     :rtype:
+    #     :param button: The button that was clicked
+    #     :type button: ui.Button
+    #     :param interaction: The interaction object representing the button click
+    #     :type interaction: discord.Interaction
+    #     :return: None
+    #     :rtype: None
     #     """
     #
     #     await interaction.response.edit_message(view=self)
@@ -342,12 +356,12 @@ class RecruitmentThreadIntroduction(ui.View):
         """
         Continue button callback
 
-        :param button:
-        :type button:
-        :param interaction:
-        :type interaction:
-        :return:
-        :rtype:
+        :param button: The button that was clicked
+        :type button: ui.Button
+        :param interaction: The interaction object representing the button click
+        :type interaction: discord.Interaction
+        :return: None
+        :rtype: None
         """
 
         self.disable_all_items()
@@ -390,12 +404,12 @@ class RecruitmentThreadIntroduction(ui.View):
         """
         Omit this step button callback
 
-        :param button:
-        :type button:
-        :param interaction:
-        :type interaction:
-        :return:
-        :rtype:
+        :param button: The button that was clicked
+        :type button: ui.Button
+        :param interaction: The interaction object representing the button click
+        :type interaction: discord.Interaction
+        :return: None
+        :rtype: None
         """
 
         self.disable_all_items()
@@ -419,12 +433,12 @@ class RecruitmentThreadIntroduction(ui.View):
         """
         Close thread button callback
 
-        :param button:
-        :type button:
-        :param interaction:
-        :type interaction:
-        :return:
-        :rtype:
+        :param button: The button that was clicked
+        :type button: ui.Button
+        :param interaction: The interaction object representing the button click
+        :type interaction: discord.Interaction
+        :return: None
+        :rtype: None
         """
 
         self.disable_all_items()
@@ -446,12 +460,12 @@ class RecruitmentThreadIntroduction(ui.View):
     #     """
     #     Identify me button callback
     #
-    #     :param button:
-    #     :type button:
-    #     :param interaction:
-    #     :type interaction:
-    #     :return:
-    #     :rtype:
+    #     :param button: The button that was clicked
+    #     :type button: ui.Button
+    #     :param interaction: The interaction object representing the button click
+    #     :type interaction: discord.Interaction
+    #     :return: None
+    #     :rtype: None
     #     """
     #
     #     await interaction.response.edit_message(view=self)
@@ -494,6 +508,13 @@ class RecruitMe(commands.Cog):
 
     @commands.Cog.listener()
     async def on_ready(self):
+        """
+        Handle the bot's on_ready event for the RecruitMe cog.
+        This includes resolving the recruiting channel and registering views.
+
+        :return: None
+        """
+
         # `on_ready` can fire multiple times; run initialization once
         if self._on_ready_done:
             return
@@ -681,10 +702,10 @@ def setup(bot):
     """
     Set up the RecruitMe cog
 
-    :param bot:
-    :type bot:
-    :return:
-    :rtype:
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the RecruitMe cog from `aadiscordbot`, so we can load our own.

@@ -2,6 +2,8 @@
 Settings model for the TNNT Discord bot.
 """
 
+# pylint: disable=no-member
+
 # Standard Library
 from typing import Any
 

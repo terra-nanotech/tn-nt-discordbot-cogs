@@ -2,6 +2,8 @@
 Helper functions for the TNNT Discord bot.
 """
 
+# pylint: disable=broad-exception-caught
+
 # Standard Library
 from urllib.parse import urljoin
 

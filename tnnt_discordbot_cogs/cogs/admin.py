@@ -42,12 +42,16 @@ logger = AppLogger(my_logger=get_extension_logger(name=__name__))
 
 
 class Admin(commands.Cog):
+    """
+    Cog for server administration commands.
+    """
+
     def __init__(self, bot):
         """
         Initialize the Admin cog
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -57,10 +61,10 @@ class Admin(commands.Cog):
         """
         Returns a list of characters that begin with the characters entered so far
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The autocomplete context
+        :type ctx: AutocompleteContext
+        :return: A list of character names matching the input
+        :rtype: list[str]
         """
 
         return list(
@@ -83,14 +87,14 @@ class Admin(commands.Cog):
         """
         Add a role as read/write to a channel…
 
-        :param ctx:
-        :type ctx:
-        :param channel:
-        :type channel:
-        :param role:
-        :type role:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param channel: The channel to modify
+        :type channel: TextChannel
+        :param role: The role to add
+        :type role: Role
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -110,14 +114,14 @@ class Admin(commands.Cog):
         """
         Add a role as read only to a channel…
 
-        :param ctx:
-        :type ctx:
-        :param channel:
-        :type channel:
-        :param role:
-        :type role:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param channel: The channel to modify
+        :type channel: TextChannel
+        :param role: The role to add
+        :type role: Role
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -137,14 +141,14 @@ class Admin(commands.Cog):
         """
         Remove a role from a channel…
 
-        :param ctx:
-        :type ctx:
-        :param channel:
-        :type channel:
-        :param role:
-        :type role:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param channel: The channel to modify
+        :type channel: TextChannel
+        :param role: The role to remove
+        :type role: Role
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -166,16 +170,16 @@ class Admin(commands.Cog):
         """
         Create a new channel in the specified category and set permissions for the first role.
 
-        :param ctx:
-        :type ctx:
-        :param category:
-        :type category:
-        :param channel_name:
-        :type channel_name:
-        :param first_role:
-        :type first_role:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param category: The category to create the channel in
+        :type category: CategoryChannel
+        :param channel_name: The name of the new channel
+        :type channel_name: str
+        :param first_role: The first role to set permissions for
+        :type first_role: Role
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -215,16 +219,20 @@ class Admin(commands.Cog):
         """
         Promote yorself to god
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
 
-        god_group = Setting.get_setting(Setting.Field.ADMIN_GOD_GROUP.value)
-        eligible_users = Setting.get_setting(Setting.Field.ADMIN_GODS.value).all()
+        god_group = Setting.get_setting(
+            Setting.Field.ADMIN_GOD_GROUP.value  # pylint: disable=no-member
+        )
+        eligible_users = Setting.get_setting(
+            Setting.Field.ADMIN_GODS.value  # pylint: disable=no-member
+        ).all()
         auth_user = auth.get_auth_user(user=ctx.user, guild=ctx.guild)
 
         logger.debug(f"Eligible Users: {eligible_users}")
@@ -242,8 +250,8 @@ class Admin(commands.Cog):
             return await ctx.respond(
                 "You are not permitted to use this command!", ephemeral=True
             )
-        else:
-            return await ctx.respond("No god group has been configured", ephemeral=True)
+
+        return await ctx.respond("No god group has been configured", ephemeral=True)
 
     @admin_commands.command(
         name="demote_from_god",
@@ -251,19 +259,23 @@ class Admin(commands.Cog):
         guild_ids=app_settings.get_all_servers(),
     )
     @sender_is_admin()
-    async def demote_from_god(self, ctx):
+    async def demote_from_god(  # pylint: disable=inconsistent-return-statements
+        self, ctx
+    ):
         """
         Demote yourself from being a god.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
 
-        god_group = Setting.get_setting(Setting.Field.ADMIN_GOD_GROUP.value)
+        god_group = Setting.get_setting(
+            Setting.Field.ADMIN_GOD_GROUP.value  # pylint: disable=no-member
+        )
         auth_user = auth.get_auth_user(user=ctx.user, guild=ctx.guild)
 
         if god_group:
@@ -288,15 +300,21 @@ class Admin(commands.Cog):
         """
         Demote all current gods
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
 
-        god_group = Setting.get_setting(Setting.Field.ADMIN_GOD_GROUP.value)
+        god_group = Setting.get_setting(
+            Setting.Field.ADMIN_GOD_GROUP.value  # pylint: disable=no-member
+        )
+
+        if god_group is None:
+            return await ctx.respond("No god group has been configured", ephemeral=True)
+
         current_gods = Group.objects.filter(name=god_group.name).first().user_set.all()
 
         if current_gods:
@@ -315,10 +333,10 @@ class Admin(commands.Cog):
         """
         Returns a list of all roles in the server, including those with no members and those without an auth group.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer()
@@ -350,14 +368,14 @@ class Admin(commands.Cog):
         guild_ids=app_settings.get_all_servers(),
     )
     @sender_is_admin()
-    async def clear_empty_roles(self, ctx):
+    async def clear_empty_roles(self, ctx):  # pylint: disable=useless-return
         """
         Deletes all roles in the server that have no members.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer()
@@ -370,7 +388,7 @@ class Admin(commands.Cog):
                 try:
                     await role_model.delete()
                     empties += 1
-                except Exception:
+                except Exception:  # pylint: disable=broad-exception-caught
                     fails.append(role_model.name)
 
         await ctx.respond(f"Deleted {empties} Roles.")
@@ -392,10 +410,10 @@ class Admin(commands.Cog):
         """
         Returns a list of all users in the server that do not have a corresponding DiscordUser in Alliance Auth.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer()
@@ -408,12 +426,12 @@ class Admin(commands.Cog):
 
             try:
                 discord_exists = DiscordUser.objects.get(uid=member_id)
-            except Exception:
+            except Exception:  # pylint: disable=broad-exception-caught
                 discord_exists = False
 
             try:
                 discord_is_bot = member.bot
-            except Exception:
+            except Exception:  # pylint: disable=broad-exception-caught
                 discord_is_bot = False
 
             if discord_exists is not False:
@@ -428,7 +446,7 @@ class Admin(commands.Cog):
 
         try:
             await ctx.respond(payload)
-        except Exception:
+        except Exception:  # pylint: disable=broad-exception-caught
             await ctx.respond(payload[0:1999])
 
     @admin_commands.command(
@@ -442,10 +460,10 @@ class Admin(commands.Cog):
         Returns a list of all webhooks in the channel.
         This command will list all webhooks in the current channel, including their names and URLs.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -458,13 +476,12 @@ class Admin(commands.Cog):
 
             return await ctx.respond("No webhooks for this channel.", ephemeral=True)
 
-        else:
-            strs = []
+        strs = []
 
-            for hook in hooks:
-                strs.append(f"{hook.name} - {hook.url}")
+        for hook in hooks:
+            strs.append(f"{hook.name} - {hook.url}")
 
-            return await ctx.respond("\n".join(strs), ephemeral=True)
+        return await ctx.respond("\n".join(strs), ephemeral=True)
 
     @admin_commands.command(
         name="uptime",
@@ -476,10 +493,10 @@ class Admin(commands.Cog):
         """
         Returns the uptime of the bot.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         try:
@@ -502,10 +519,10 @@ class Admin(commands.Cog):
         """
         Returns a list of all AA apps and their versions.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -513,7 +530,10 @@ class Admin(commands.Cog):
         try:
             output = {}
             # Standard Library
-            from importlib.metadata import packages_distributions, version
+            from importlib.metadata import (  # pylint: disable=import-outside-toplevel
+                packages_distributions,
+                version,
+            )
 
             packages = packages_distributions()
 
@@ -541,7 +561,7 @@ class Admin(commands.Cog):
                 embed=Embed(title="Loaded Extensions", description="\n".join(msg)),
                 ephemeral=True,
             )
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             return await ctx.respond(f"Something went wrong! {e}", ephemeral=True)
 
     @admin_commands.command(
@@ -553,10 +573,10 @@ class Admin(commands.Cog):
         """
         Returns a list of all commands available to the bot.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -599,10 +619,10 @@ class Admin(commands.Cog):
         """
         Returns the bot's task statistics, including uptime, task stats, rate limits, and pending tasks.
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -615,13 +635,13 @@ class Admin(commands.Cog):
             )
 
             embed.description = f"Up time: {uptime}"
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logger.debug(f"Up time Fail {e}", stack_info=True)
         try:
             embed.add_field(
                 name="Task Stats", value=self.bot.statistics.to_string(), inline=False
             )
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logger.debug(f"Stats Fail {e}", stack_info=True)
 
         try:
@@ -629,7 +649,7 @@ class Admin(commands.Cog):
 
             if rate_limits:
                 embed.add_field(name="Rate Limits", value=rate_limits, inline=False)
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logger.debug(f"Rates Fail {e}", stack_info=True)
 
         try:
@@ -641,7 +661,7 @@ class Admin(commands.Cog):
                 value=f"```Queued:  {queued_tasks}\nDefered: {pending_tasks}```",
                 inline=False,
             )
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logger.debug(f"Tasks Fail {e}", stack_info=True)
 
         return await ctx.respond("", embed=embed, ephemeral=True)
@@ -661,12 +681,12 @@ class Admin(commands.Cog):
         """
         Queue update tasks for the character and all alts.
 
-        :param ctx:
-        :type ctx:
-        :param character:
-        :type character:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param character: The character to sync
+        :type character: str
+        :return: The response message
+        :rtype: discord.Message
         """
 
         try:
@@ -705,12 +725,12 @@ class Admin(commands.Cog):
         """
         Sync the bot's commands with Discord.
 
-        :param ctx:
-        :type ctx:
-        :param force:
-        :type force:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param force: Whether to force sync all commands
+        :type force: bool
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer(ephemeral=True)
@@ -724,12 +744,12 @@ class Admin(commands.Cog):
         """
         Sync the groups for a user
 
-        :param ctx:
-        :type ctx:
-        :param user:
-        :type user:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param user: The user to sync the groups for
+        :type user: discord.User
+        :return: The response message
+        :rtype: discord.Message
         """
 
         auth_user = auth.get_auth_user(user=user, guild=ctx.guild)
@@ -749,12 +769,12 @@ class Admin(commands.Cog):
         """
         Sync the nickname for a user
 
-        :param ctx:
-        :type ctx:
-        :param user:
-        :type user:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param user: The user to sync the nickname for
+        :type user: discord.User
+        :return: The response message
+        :rtype: discord.Message
         """
 
         auth_user = auth.get_auth_user(user=user, guild=ctx.guild)
@@ -771,10 +791,10 @@ def setup(bot):
     """
     Set up the cog
 
-    :param bot:
-    :type bot:
-    :return:
-    :rtype:
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the Admin cog from `aadiscordbot`, so we can load our own.

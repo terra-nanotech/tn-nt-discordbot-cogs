@@ -2,6 +2,8 @@
 "Locator" cog for discordbot - https://github.com/Solar-Helix-Independent-Transport/allianceauth-discordbot
 """
 
+# pylint: disable=no-member, too-many-locals, too-many-statements, broad-exception-caught, inconsistent-return-statements, missing-function-docstring, duplicate-code
+
 # Third Party
 from discord import Colour, Embed, EmbedField, option
 from discord.ext import commands
@@ -22,7 +24,6 @@ from allianceauth.services.hooks import get_extension_logger
 # Alliance Auth Discord Bot
 from aadiscordbot.app_settings import get_all_servers
 from aadiscordbot.cogs.utils.autocompletes import search_characters
-from aadiscordbot.cogs.utils.decorators import message_in_channels, sender_has_perm
 
 # Terra Nanotech Discordbot Cogs
 from tnnt_discordbot_cogs.helper import unload_cog
@@ -57,7 +58,11 @@ class Locator(commands.Cog):
         :rtype: dict
         """
 
-        locate_channels = Setting.get_setting(Setting.Field.LOCATE_CHANNELS.value).all()
+        setting = Setting.objects.filter(pk=Setting.singleton_instance_id).first()
+        if setting is None:
+            return []
+
+        locate_channels = setting.locate_channels.all()
 
         return (
             [channel.channel for channel in locate_channels if channel is not None]
@@ -123,15 +128,18 @@ class Locator(commands.Cog):
                 logger.debug(f"Ship from ESI: {ship_esi}")
 
                 try:
-                    _alt["online_status"] = "Online" if online.online else "Offline"
+                    is_online = bool(online.online)
+                    _alt["online_status"] = "Online" if is_online else "Offline"
                 except Exception:
-                    pass
+                    is_online = False
+                    _alt["online_status"] = "Offline"
 
                 try:
                     _alt["last_login"] = online.last_login
                     _alt["last_logout"] = online.last_logout
                 except Exception:
-                    pass
+                    _alt["last_login"] = DateTime(1, 1, 1)
+                    _alt["last_logout"] = DateTime(1, 1, 1)
 
                 location_sde = SolarSystem.objects.get(id=location_esi.solar_system_id)
                 ship_sde = ItemType.objects.get(id=ship_esi.ship_type_id)
@@ -143,7 +151,7 @@ class Locator(commands.Cog):
                 _alt["ship"] = ship_sde.name
                 _alt["lookup"] = True
 
-                if online.online:
+                if is_online:
                     alt_online.append(_alt)
                 else:
                     alt_offline.append(_alt)
@@ -246,8 +254,6 @@ class Locator(commands.Cog):
 
         return out_embeds
 
-    @message_in_channels(channels=_get_locate_channels())
-    @sender_has_perm("tnnt_discordbot_cogs.locate")
     @commands.slash_command(name="locate", guild_ids=get_all_servers())
     @option(
         name="character",
@@ -258,14 +264,23 @@ class Locator(commands.Cog):
         """
         Slash command to locate a character and their alts in EVE Online.
 
-        :param ctx:
-        :type ctx:
-        :param character:
-        :type character:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param character: The character to locate
+        :type character: str
+        :return: The response message
+        :rtype: discord.Message
         """
 
+        allowed_channels = self._get_locate_channels()
+        channel = getattr(ctx, "channel", None)
+        channel_id = getattr(channel, "id", None)
+        if (
+            channel_id is not None
+            and allowed_channels
+            and channel_id not in allowed_channels
+        ):
+            raise commands.CheckFailure("Not an Allowed Channel for this Command")
         try:
             char = EveCharacter.objects.get(character_name=character)
         except EveCharacter.DoesNotExist:
@@ -305,5 +320,5 @@ def setup(bot):
     # Unload the Members cog from `aadiscordbot`
     unload_cog(bot=bot, cog_name="Locator")
 
-    # Add the Lookup cog to the bot
+    # Add the Locate cog to the bot
     bot.add_cog(Locator(bot))

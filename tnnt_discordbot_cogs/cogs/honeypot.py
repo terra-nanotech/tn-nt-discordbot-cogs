@@ -2,6 +2,8 @@
 "Honeypot" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=broad-exception-caught, unnecessary-pass
+
 # Standard Library
 import io
 import logging
@@ -43,7 +45,7 @@ class Honeypot(commands.Cog):
             # Easy out, dont catch self or other bots
             return
 
-        if type(message.author) is User:
+        if isinstance(message.author, User):
             # Users are DMs or have left
             return
 
@@ -158,8 +160,8 @@ class Honeypot(commands.Cog):
                 pass
 
             return
-        else:
-            return
+
+        return
 
 
 def setup(bot: commands.Bot) -> None:

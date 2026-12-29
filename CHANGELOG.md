@@ -43,6 +43,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Full test suite
+
 ## [3.6.0] - 2026-12-07
 
 ### Changed

@@ -2,6 +2,8 @@
 Market Price Checks cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=too-many-locals
+
 # Standard Library
 import locale
 from enum import Enum
@@ -60,8 +62,8 @@ class PriceCheck(commands.Cog):
         """
         Initialize the PriceCheck cog
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -71,8 +73,8 @@ class PriceCheck(commands.Cog):
         """
         Get the PLEX market data
 
-        :return:
-        :rtype:
+        :return: The PLEX market data
+        :rtype: list[dict]
         """
 
         return [
@@ -127,16 +129,16 @@ class PriceCheck(commands.Cog):
         """
         Build the price embed for the selected market
 
-        :param embed:
-        :type embed:
-        :param market:
-        :type market:
-        :param item_name:
-        :type item_name:
-        :param eve_type_id:
-        :type eve_type_id:
-        :return:
-        :rtype:
+        :param embed: The embed object to add market price information to
+        :type embed: discord.Embed
+        :param market: The market dictionary containing system ID and name
+        :type market: dict
+        :param item_name: The name of the item
+        :type item_name: str
+        :param eve_type_id: The EVE type ID of the item
+        :type eve_type_id: str
+        :return: None
+        :rtype: None
         """
 
         market_name = market["name"]
@@ -211,10 +213,10 @@ class PriceCheck(commands.Cog):
         """
         Autocomplete function for item name input
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The autocomplete context
+        :type ctx: AutocompleteContext
+        :return: A list of item names matching the query
+        :rtype: list[str]
         """
 
         query = ctx.value.strip()
@@ -233,12 +235,12 @@ class PriceCheck(commands.Cog):
         """
         Check the price of an item on the specified markets
 
-        :param markets:
-        :type markets:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param markets: A list of market dictionaries to check prices in
+        :type markets: list[dict]
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The embed containing the price information
+        :rtype: discord.Embed
         """
 
         if item_name:
@@ -307,12 +309,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on all major market hubs
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -340,12 +342,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on Jita market
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -367,12 +369,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on Amarr market
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -396,12 +398,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on Rens market
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -423,12 +425,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on Hek market
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -450,12 +452,12 @@ class PriceCheck(commands.Cog):
         """
         Check an item price on Dodixie market
 
-        :param ctx:
-        :type ctx:
-        :param item_name:
-        :type item_name:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item_name: The name of the item to check prices for
+        :type item_name: str
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -476,10 +478,10 @@ class PriceCheck(commands.Cog):
         """
         Check the PLEX price on the global PLEX market
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response containing the price information
+        :rtype: discord.InteractionResponse
         """
 
         return await ctx.respond(
@@ -495,10 +497,10 @@ def setup(bot) -> None:
     """
     Set up the cog
 
-    :param bot:
-    :type bot:
-    :return:
-    :rtype:
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the PriceCheck cog from `aadiscordbot`, so we can load our own.

@@ -2,6 +2,8 @@
 "Welcome" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=no-member, broad-exception-caught
+
 # Standard Library
 import asyncio
 
@@ -10,6 +12,7 @@ from discord import Member
 from discord.ext import commands
 
 # Django
+from django.db import DatabaseError
 from django.db.models import Q
 
 # Alliance Auth
@@ -29,17 +32,22 @@ logger = AppLogger(my_logger=get_extension_logger(name=__name__))
 
 # Discord Bot Settings
 # Channel
-WELCOME_CHANNEL_AUTHENTICATED = Setting.get_setting(
-    Setting.Field.WELCOME_CHANNEL_AUTHENTICATED.value
-).channel
-WELCOME_CHANNEL_UNAUTHENTICATED = Setting.get_setting(
-    Setting.Field.WELCOME_CHANNEL_UNAUTHENTICATED.value
-).channel
+try:
+    WELCOME_CHANNEL_AUTHENTICATED = Setting.get_setting(
+        Setting.Field.WELCOME_CHANNEL_AUTHENTICATED.value
+    ).channel
+    WELCOME_CHANNEL_UNAUTHENTICATED = Setting.get_setting(
+        Setting.Field.WELCOME_CHANNEL_UNAUTHENTICATED.value
+    ).channel
 
-# Excluded Roles
-WELCOME_ROLES_EXCLUDED = Setting.get_setting(
-    Setting.Field.WELCOME_ROLES_EXCLUDED.value
-).split(",")
+    # Excluded Roles
+    WELCOME_ROLES_EXCLUDED = Setting.get_setting(
+        Setting.Field.WELCOME_ROLES_EXCLUDED.value
+    ).split(",")
+except DatabaseError:
+    WELCOME_CHANNEL_AUTHENTICATED = None
+    WELCOME_CHANNEL_UNAUTHENTICATED = None
+    WELCOME_ROLES_EXCLUDED = []
 
 
 class Welcome(commands.Cog):
@@ -78,7 +86,7 @@ class Welcome(commands.Cog):
         if authenticated:
             if any(role.name in WELCOME_ROLES_EXCLUDED for role in member.roles):
                 # If the channel_id is an integer, get the channel object.
-                if isinstance(WELCOME_CHANNEL_AUTHENTICATED, int):
+                if isinstance(WELCOME_CHANNEL_AUTHENTICATED, int):  # pragma: no branch
                     channel = member.guild.get_channel(WELCOME_CHANNEL_AUTHENTICATED)
 
                 try:
@@ -107,7 +115,7 @@ class Welcome(commands.Cog):
         # If the user is not authenticated, send a welcome message to the unauthenticated channel.
         else:
             # If the channel_id is an integer, get the channel object.
-            if isinstance(WELCOME_CHANNEL_UNAUTHENTICATED, int):
+            if isinstance(WELCOME_CHANNEL_UNAUTHENTICATED, int):  # pragma: no branch
                 channel = member.guild.get_channel(WELCOME_CHANNEL_UNAUTHENTICATED)
 
             try:

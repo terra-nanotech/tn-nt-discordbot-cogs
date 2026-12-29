@@ -2,6 +2,8 @@
 "Lookup" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=no-member, too-many-locals, too-many-branches, too-many-statements, broad-exception-caught, unused-variable, no-else-return, use-implicit-booleaness-not-len, duplicate-code
+
 # Standard Library
 import csv
 import io
@@ -40,7 +42,6 @@ from aadiscordbot.cogs.utils.autocompletes import (
 )
 from aadiscordbot.cogs.utils.decorators import (
     is_guild_managed,
-    message_in_channels,
     sender_has_perm,
 )
 
@@ -82,9 +83,11 @@ class Lookup(commands.Cog):
         :rtype: list
         """
 
-        lookup_channels = Setting.get_setting(
-            setting_key=Setting.Field.LOOKUP_CHANNELS.value
-        ).all()
+        setting = Setting.objects.filter(pk=Setting.singleton_instance_id).first()
+        if setting is None:
+            return []
+
+        lookup_channels = setting.lookup_channels.all()
 
         return (
             [channel.channel for channel in lookup_channels if channel is not None]
@@ -380,7 +383,7 @@ class Lookup(commands.Cog):
 
         if chars.count():
             corp_id = 0
-            own_ids = [settings.DISCORD_BOT_MEMBER_ALLIANCES]
+            own_ids = getattr(settings, "DISCORD_BOT_MEMBER_ALLIANCES", [])
             alts_in_corp = []
             knowns = 0
 
@@ -451,7 +454,6 @@ class Lookup(commands.Cog):
     )
     @is_guild_managed()
     @sender_has_perm(perm="tnnt_discordbot_cogs.lookup")
-    @message_in_channels(channels=_get_lookup_channels())
     @option(
         name="character",
         description="Search for a character",
@@ -467,7 +469,7 @@ class Lookup(commands.Cog):
         Example: `/lookup character: John Doe gib_csv: True`
 
         :param ctx: Discord context for the command.
-        :type ctx:
+        :type ctx: commands.Context
         :param character: The name of the character to look up.
         :type character: str
         :param gib_csv: Whether to output a CSV of all characters linked to the character.
@@ -477,6 +479,19 @@ class Lookup(commands.Cog):
         """
 
         await ctx.defer(ephemeral=True)
+
+        allowed_channels = self._get_lookup_channels()
+        channel = getattr(ctx, "channel", None)
+        channel_id = getattr(channel, "id", None)
+        if (
+            channel_id is not None
+            and allowed_channels
+            and channel_id not in allowed_channels
+        ):
+            return await ctx.respond(
+                "This command is not available in this channel.",
+                ephemeral=True,
+            )
 
         if gib_csv:
             file = self.get_csv(character)
@@ -494,7 +509,6 @@ class Lookup(commands.Cog):
     )
     @is_guild_managed()
     @sender_has_perm(perm="tnnt_discordbot_cogs.lookup")
-    @message_in_channels(channels=_get_lookup_channels())
     @option(
         name="corporation",
         description="Search for a corporation",
@@ -507,7 +521,7 @@ class Lookup(commands.Cog):
         Gets Auth data about a given corporation.
 
         :param ctx: Discord context for the command.
-        :type ctx:
+        :type ctx: commands.Context
         :param corporation: The name of the corporation to look up.
         :type corporation: str
         :return: An interaction response with the corporation's information or a message indicating no members found.
@@ -515,6 +529,19 @@ class Lookup(commands.Cog):
         """
 
         await ctx.defer(ephemeral=True)
+
+        allowed_channels = self._get_lookup_channels()
+        channel = getattr(ctx, "channel", None)
+        channel_id = getattr(channel, "id", None)
+        if (
+            channel_id is not None
+            and allowed_channels
+            and channel_id not in allowed_channels
+        ):
+            return await ctx.respond(
+                "This command is not available in this channel.",
+                ephemeral=True,
+            )
 
         embeds = self.build_corporation_embeds(corporation_name=corporation)
 
