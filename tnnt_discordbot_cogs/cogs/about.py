@@ -1,8 +1,10 @@
 """
 "About" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 
-Since we don't want to have it branded for "The Initiative" we have to build our own
+Since we don't want to have it branded for "The Initiative" we have to build our own…
 """
+
+# pylint: disable=duplicate-code
 
 # Third Party
 from discord import Color, Embed
@@ -37,8 +39,8 @@ class About(commands.Cog):
         """
         Initialize the About cog.
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -52,10 +54,10 @@ class About(commands.Cog):
         """
         All about the bot
 
-        :param ctx:
-        :type ctx:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response message
+        :rtype: discord.Message
         """
 
         await ctx.defer()
@@ -97,10 +99,10 @@ def setup(bot):
     """
     Set up the cog
 
-    :param bot:
-    :type bot:
-    :return:
-    :rtype:
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the About cog from `aadiscordbot`, so we can load our own.

@@ -2,6 +2,8 @@
 "Routes" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=consider-using-f-string, duplicate-code
+
 # Standard Library
 import logging
 
@@ -31,8 +33,8 @@ class Routes(commands.Cog):
         """
         Initialize the cog
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -42,8 +44,8 @@ class Routes(commands.Cog):
         """
         Returns a list of systems that begin with the characters entered so far.
 
-        :return:
-        :rtype:
+        :return: A list of system names matching the search query
+        :rtype: list[str]
         """
 
         return [
@@ -63,6 +65,15 @@ class Routes(commands.Cog):
     async def route(self, ctx, start: str, destination: str):
         """
         Find a route in EVE (with Jumpbridges)
+
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param start: The starting system name
+        :type start: str
+        :param destination: The destination system name
+        :type destination: str
+        :return: The response containing the route information
+        :rtype: discord.InteractionResponse
         """
 
         await ctx.defer(ephemeral=True)
@@ -86,6 +97,11 @@ class Routes(commands.Cog):
     async def jumpbridges(self, ctx):
         """
         List all known Jumpbridges
+
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :return: The response containing the jumpbridge information
+        :rtype: discord.InteractionResponse
         """
 
         await ctx.defer(ephemeral=True)
@@ -110,11 +126,14 @@ def setup(bot):
     """
     Set up the Routes cog
 
-    :param bot: discord bot
+    :param bot: The bot instance
+    :type bot: commands.Bot
+    :return: None
+    :rtype: None
     """
 
     # Unload the Routes cog from `aadiscordbot`, so we can load our own.
     unload_cog(bot=bot, cog_name="Routes")
 
-    # Add the Welcome cog to the bot
+    # Add the Routes cog to the bot
     bot.add_cog(Routes(bot))

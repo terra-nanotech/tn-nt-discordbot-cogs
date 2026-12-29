@@ -2,6 +2,8 @@
 "WhereIs" cog for discordbot - https://github.com/pvyParts/allianceauth-discordbot
 """
 
+# pylint: disable=too-many-locals, too-many-branches, broad-exception-caught, inconsistent-return-statements
+
 # Standard Library
 import logging
 
@@ -38,8 +40,8 @@ class WhereIs(commands.Cog):
         """
         Initialize the cog
 
-        :param bot:
-        :type bot:
+        :param bot: The bot instance
+        :type bot: commands.Bot
         """
 
         self.bot = bot
@@ -49,10 +51,10 @@ class WhereIs(commands.Cog):
         """
         Very small pluralizer for simple English words.
 
-        :param name:
-        :type name:
-        :return:
-        :rtype:
+        :param name: The name of the item to pluralize
+        :type name: str
+        :return: The pluralized form of the name
+        :rtype: str
         """
 
         if not name:
@@ -76,8 +78,8 @@ class WhereIs(commands.Cog):
         """
         Returns a list of items that begin with the characters entered so far
 
-        :return:
-        :rtype:
+        :return: A list of item names matching the search query
+        :rtype: list[str]
         """
 
         return [
@@ -93,8 +95,8 @@ class WhereIs(commands.Cog):
         """
         Returns a list of systems that begin with the characters entered so far.
 
-        :return:
-        :rtype:
+        :return: A list of system names matching the search query
+        :rtype: list[str]
         """
 
         return [
@@ -111,14 +113,14 @@ class WhereIs(commands.Cog):
         """
         Find where you missplaced your stuff
 
-        :param ctx:
-        :type ctx:
-        :param item:
-        :type item:
-        :param system:
-        :type system:
-        :return:
-        :rtype:
+        :param ctx: The context of the command
+        :type ctx: commands.Context
+        :param item: The name of the item to search for
+        :type item: str
+        :param system: The name of the system to search in (optional)
+        :type system: str
+        :return: The response containing the search results
+        :rtype: discord.InteractionResponse
         """
         await ctx.defer(ephemeral=True)
 

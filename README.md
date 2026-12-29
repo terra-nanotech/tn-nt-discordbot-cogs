@@ -7,6 +7,8 @@
 ![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/terra-nanotech/tn-nt-discordbot-cogs/master.svg)](https://results.pre-commit.ci/latest/github/terra-nanotech/tn-nt-discordbot-cogs/master)
 [![Code Style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](http://black.readthedocs.io/en/latest/)
+[![Checks](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/actions/workflows/automated-checks.yml/badge.svg)](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/actions/workflows/automated-checks.yml)
+[![codecov](https://codecov.io/gh/terra-nanotech/tn-nt-discordbot-cogs/branch/master/graph/badge.svg?token=G1VYTF5YEQ)](https://codecov.io/gh/terra-nanotech/tn-nt-discordbot-cogs)
 [![Translation status](https://weblate.ppfeufer.de/widget/alliance-auth-apps/terra-nanotech-discordbot-cogs/svg-badge.svg)](https://weblate.ppfeufer.de/engage/alliance-auth-apps/)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://github.com/terra-nanotech/tn-nt-discordbot-cogs/blob/master/CODE_OF_CONDUCT.md)
 [![Alliance Auth Compatibility](https://img.shields.io/badge/Alliance_Auth-v5-brightgreen)](https://gitlab.com/allianceauth/allianceauth)

@@ -2,6 +2,8 @@
 ESI Handler Provider
 """
 
+# pylint: disable=duplicate-code
+
 # Standard Library
 import typing
 from typing import Any
@@ -24,8 +26,7 @@ from tnnt_discordbot_cogs.providers.esi_client import esi
 
 logger = AppLogger(my_logger=get_extension_logger(__name__))
 
-
-if typing.TYPE_CHECKING:
+if typing.TYPE_CHECKING:  # pragma: no cover - type-only imports
     # Django ESI
     from esi.stubs import (
         CharactersCharacterIdLocationGet,
@@ -181,6 +182,18 @@ class ESIHandler:
     def get_characters_character_id_ship(
         cls, character_id: int, token: Token, use_etag: bool = True
     ) -> "CharactersCharacterIdShipGet | None":
+        """
+        Get characters ship status from ESI.
+
+        :param character_id: The charater ID to check
+        :type character_id: int
+        :param token: The characters token
+        :type token: Token
+        :param use_etag: Whether to use ETag for caching.
+        :type use_etag: bool
+        :return: The characters ship status or None if an error occurred.
+        :rtype: CharactersCharacterIdShipGet | None
+        """
 
         logger.debug(f"Fetching ship for character ID {character_id} from ESI…")
 
